@@ -1,7 +1,11 @@
-const assert = require('assert');
+const test = require('node:test');
+const assert = require('node:assert/strict');
 const { greet } = require('../index');
 
-assert.strictEqual(greet('Venkat'), 'Hello, Venkat!');
-assert.strictEqual(greet(), 'Hello, world!');
+test('greet returns personalized message', () => {
+  assert.strictEqual(greet('Venkat'), 'Hello, Venkat!');
+});
 
-console.log('All tests passed');
+test('greet returns default message when no name provided', () => {
+  assert.strictEqual(greet(), 'Hello, world!');
+});
